@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMC 8 Clock Problems</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Forms and Inputs */
+        input[type="text"], select {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 11px 20px; /* Slightly adjusted padding */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        /* Quiz Specific Styles */
+        .question-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .option {
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .selected {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: var(--danger-color) !important;
+            color: white;
+        }
+
+        .hint-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #ffeeba;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Results Page Styles */
+        .results-summary {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .incorrect-solution {
+            border: 1px solid var(--danger-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            background-color: #f8d7da;
+        }
+
+        .solution-math {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        .solution-math p, .solution-math ul, .solution-math ol {
+            margin: 5px 0;
+        }
+        
+        .theory-box {
+            border-left: 5px solid var(--primary-color);
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f0f8ff;
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .tts-controls select {
+             width: 250px;
+        }
+
+        /* Added style for the highlighted/bolded text in the questions */
+        .highlighted-text {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1>AMC 8 Clock Problems</h1>
+    </header>
+
+    <div class="container">
+        <div id="app-container">
+            </div>
+    </div>
+
+    <script>
+        const appContainer = document.getElementById('app-container');
+        let currentPage = 'home';
+        let studentName = '';
+        let currentQuestionIndex = 0;
+        // The array size is adjusted to hold answers for 20 questions
+        let answers = Array(20).fill(null); 
+
+        // --- TTS and Voice Functions ---
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let ttsReady = false;
+        let currentUtterance = null;
+
+        function populateVoiceList() {
+            // Filter for English voices for consistency, as all content is English
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            const voiceSelects = document.querySelectorAll('#voice-select');
+            
+            voiceSelects.forEach(voiceSelect => {
+                const selectedIndex = voiceSelect.selectedIndex;
+                voiceSelect.innerHTML = '';
+                
+                if (voices.length === 0) {
+                    const option = document.createElement('option');
+                    option.textContent = "No voices loaded (Try refreshing)";
+                    voiceSelect.appendChild(option);
+                    return;
+                }
+                
+                voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                    option.setAttribute('data-name', voice.name);
+                    option.value = index;
+                    // Default to the first English voice
+                    if (!voiceSelect.querySelector('option[selected]')) {
+                         option.selected = true;
+                    }
+                    voiceSelect.appendChild(option);
+                });
+                ttsReady = true;
+
+                // Restore previous selection if possible
+                if (selectedIndex !== -1 && voices[selectedIndex]) {
+                    voiceSelect.value = selectedIndex;
+                }
+            });
+        }
+
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        } else {
+            setTimeout(populateVoiceList, 100); 
+        }
+        
+        function stopSpeaking() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+        }
+
+        function speakContent(elementId) {
+            stopSpeaking();
+            
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            // Get text, cleaning up math notation for better reading
+            let text = element.innerText || element.textContent;
+            // Simplified math and symbol cleanup for TTS
+            text = text.replace(/(\$|\\\(|\\\))/g, ''); 
+            text = text.replace(/\\(ne|le|ge)/g, ' is not '); 
+            text = text.replace(/\[|\]|\(|\)|\{|\}|\*|_|\\text|\\binom|\\dots|\\cdot|\\times|\\frac|\\pi|\\circ|\\mathrm/g, ' '); 
+            text = text.replace(/\s+/g, ' ').trim();
+
+
+            const voiceSelect = document.getElementById('voice-select');
+            const selectedVoiceIndex = voiceSelect ? voiceSelect.value : 0;
+            const selectedVoice = voices[selectedVoiceIndex];
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = selectedVoice || voices[0];
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+
+            synth.speak(utterance);
+        }
+
+        // --- View Rendering Functions ---
+
+        function typesetMath() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+        
+        function startTest() {
+            stopSpeaking();
+            studentName = document.getElementById('student-name').value || 'Guest Student';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderTestPage();
+        }
+
+        function selectAnswer(element, qIndex) {
+            const options = document.querySelectorAll('#options-container .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            element.classList.add('selected');
+            
+            answers[qIndex] = element.getAttribute('data-option');
+        }
+
+        function showHint(qIndex) {
+            stopSpeaking();
+            const hintBox = document.getElementById(`hint-box-${qIndex}`);
+            if (hintBox) {
+                hintBox.style.display = 'block';
+                typesetMath();
+                speakContent(`hint-box-${qIndex}`); // Read the hint
+            }
+        }
+
+        function nextQuestion() {
+            stopSpeaking();
+            if (answers[currentQuestionIndex] === null) {
+                alert("Please select an answer before moving to the next question.");
+                return;
+            }
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderTestPage();
+            } else if (currentQuestionIndex === questions.length - 1) {
+                renderResultsPage();
+            }
+        }
+        
+        function retakeTest() {
+            stopSpeaking();
+            currentPage = 'home';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderHomePage();
+        }
+        
+        function renderHomePage() {
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>AMC 8 Clock Problems</h2>
+                    <p>This section focuses on **Clock Angle Problems**, which require calculating the angle between the hour and minute hands at a specific time using rotational speed principles.</p>
+                    <input type="text" id="student-name" placeholder="Enter your name" value="${studentName}">
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                    </div>
+                    <button class="btn-success" onclick="startTest()">Start Practice (${questions.length} Questions)</button>
+                </div>
+                
+                <div class="card" id="home-content-for-tts">
+                    <h2>Example Analysis: Angle at 4:20 a.m.</h2>
+                    
+                    <p>What is the measure of the acute angle formed by the hands of a clock at 4:20 a.m.?</p>
+                    <p><strong>(A) $0^\\circ$ (B) $5^\\circ$ (C) $8^\\circ$ (D) $10^\\circ$ (E) $12^\\circ$</strong></p>
+                    
+
+                    <div class="theory-box">
+                        <h3>🚀 Core Principles: Rotational Speeds of Clock Hands</h3>
+                        <p>To find the angle between the hands, we calculate the position (angle from the $12$ o'clock mark) of each hand independently.</p>
+                        
+                        <h4>Minute Hand (M.H.)</h4>
+                        <ul>
+                            <li>Rotates $360^\\circ$ in $60$ minutes.</li>
+                            <li>Speed: $\\mathbf{6^\\circ}$ per minute ($360/60$).</li>
+                            <li>Angle formula: $M_{\\text{angle}} = 6 \\times M$, where $M$ is the number of minutes past the hour.</li>
+                        </ul>
+                        
+                        <h4>Hour Hand (H.H.)</h4>
+                        <ul>
+                            <li>Rotates $360^\\circ$ in $12$ hours ($720$ minutes).</li>
+                            <li>Speed: $\\mathbf{0.5^\\circ}$ per minute ($360/720$).</li>
+                            <li>Rotates $30^\\circ$ per hour ($360/12$).</li>
+                            <li>Angle formula: $H_{\\text{angle}} = 30 \\times H + 0.5 \\times M$, where $H$ is the hour (using $H=0$ for 12 o'clock).</li>
+                        </ul>
+                        
+                        <h4>Final Angle Calculation</h4>
+                        <p>The angle $\\theta$ between the hands is the absolute difference: $\\theta = |H_{\\text{angle}} - M_{\\text{angle}}|$.</p>
+                        <p>The acute angle is the smaller of $\\theta$ and $360^\\circ - \\theta$.</p>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>🔍 Detailed Solution: Calculating the Angle at 4:20</h3>
+
+                    <div class="solution-math">
+                        <p>The time is $H=4$ hours and $M=20$ minutes.</p>
+                        
+                        <h4>1. Minute Hand Angle ($M_{\\text{angle}}$)</h4>
+                        <p>The minute hand is at the $20$-minute mark, which corresponds to the '4' on the clock face.</p>
+                        $$M_{\\text{angle}} = 6^\\circ \\times 20 = \\mathbf{120^\\circ}$$
+                        
+                        <h4>2. Hour Hand Angle ($H_{\\text{angle}}$)</h4>
+                        <p>The hour hand has moved past the '4' due to the $20$ minutes that have passed.</p>
+                        $$H_{\\text{angle}} = 30^\\circ \\times 4 + 0.5^\\circ \\times 20 = 120^\\circ + 10^\\circ = \\mathbf{130^\\circ}$$
+                        
+                        <h4>3. Angle between the Hands (\\(\\theta\\))</h4>
+                        <p>Take the absolute difference between the two angles:</p>
+                        $$\\theta = |H_{\\text{angle}} - M_{\\text{angle}}| = |130^\\circ - 120^\\circ| = \\mathbf{10^\\circ}$$
+                        
+                        <h4>Answer</h4>
+                        <p>Since $10^\\circ$ is an acute angle, the measure is $10^\\circ$. **Answer: (D) $10^\\circ$**</p>
+                    </div>
+                </div>
+            `;
+            populateVoiceList();
+            typesetMath();
+        }
+
+        function renderTestPage() {
+            stopSpeaking();
+            currentPage = 'test';
+            const q = questions[currentQuestionIndex];
+            const qNum = currentQuestionIndex + 1;
+            const totalQuestions = questions.length;
+            const selectedAnswer = answers[currentQuestionIndex];
+            
+            function formatQuestionText(text) {
+                // Ensure MathJax renders the question text correctly
+                return `<p>${text}</p>`;
+            }
+
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Practice Question ${qNum} of ${totalQuestions}</h2>
+                    <p>Student: **${studentName}**</p>
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('question-content')">Read Question</button>
+                    </div>
+                    <div id="question-content">
+                        <div class="question-title">${q.qType}</div>
+                        ${formatQuestionText(q.qPassage)}
+                        <div id="options-container">
+                            ${q.options.map((option, index) => `
+                                <div class="option ${selectedAnswer === option.charAt(1) ? 'selected' : ''}" 
+                                     data-option="${option.charAt(1)}" 
+                                     onclick="selectAnswer(this, ${currentQuestionIndex})">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div id="hint-box-${currentQuestionIndex}" class="hint-box">
+                        <p><strong>Detailed Hint and Strategy:</strong></p>
+                        <div class="solution-math">${q.hint}</div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="showHint(${currentQuestionIndex})">Show Hint / Strategy</button>
+                        <button class="btn-success" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            `;
+            populateVoiceList(); 
+            typesetMath();
+        }
+
+        function renderResultsPage() {
+            stopSpeaking();
+            currentPage = 'results';
+            let correctCount = 0;
+            const incorrectSolutions = [];
+
+            questions.forEach((q, index) => {
+                // The correct answer is the letter (A, B, C, D, E). The option string starts with the option letter in parentheses.
+                const studentAnswerLetter = answers[index];
+                const correctAnswerLetter = q.options.find(opt => opt.startsWith(`(${q.correct})`)).charAt(1); 
+                
+                const isCorrect = studentAnswerLetter === correctAnswerLetter;
+                if (isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectSolutions.push({
+                        qNum: index + 1,
+                        qType: q.qType,
+                        questionPassage: q.qPassage,
+                        studentAnswer: studentAnswerLetter ? studentAnswerLetter : 'N/A',
+                        correctAnswer: correctAnswerLetter,
+                        correctOption: q.options.find(opt => opt.charAt(1) === correctAnswerLetter),
+                        solution: q.solution
+                    });
+                }
+            });
+
+            const totalQuestions = questions.length;
+            const reportText = `
+                <div class="results-summary">
+                    <h2>Analysis Report for ${studentName}</h2>
+                    <p>You have completed the practice! You demonstrated excellent focus and diligence in your studies.</p>
+                    <p>You answered **${correctCount}** out of ${totalQuestions} questions correctly.</p>
+                </div>
+                
+                ${incorrectSolutions.length > 0 ? `
+                    <h3>Review of Incorrect Answers (${incorrectSolutions.length} missed)</h3>
+                    <p>Please carefully review the solutions for the problems you missed. Use this as an opportunity to reinforce your understanding of the logic and constraints.</p>
+                    <div id="incorrect-solutions-list">
+                    ${incorrectSolutions.map(item => `
+                        <div class="incorrect-solution">
+                            <h4>Question ${item.qNum} (${item.qType})</h4>
+                            <p><strong>Scenario:</strong> ${item.questionPassage}</p>
+                            <p><strong>Your Answer:</strong> Option ${item.studentAnswer}</p>
+                            <p><strong>Correct Answer:</strong> ${item.correctOption} (Option ${item.correctAnswer})</p>
+                            <p><strong>Detailed Solution and Steps:</strong></p>
+                            <div class="solution-math">${item.solution}</div>
+                        </div>
+                    `).join('')}
+                    </div>
+                ` : `
+                    <h3>Perfect Score!</h3>
+                    <p>You answered all questions correctly. Exceptional work! You have mastered the clock angle formulas!</p>
+                `}
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="retakeTest()">Retake Practice</button>
+                </div>
+            `;
+
+            appContainer.innerHTML = `<div class="card" id="results-report">${reportText}</div>`;
+            populateVoiceList();
+            typesetMath();
+            speakContent('results-report'); // Auto-read the report
+        }
+
+
+        // 20 Practice Questions focusing on Clock Angle Problems
+        const questions = [
+            // Problem 1: On the hour
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the acute angle formed by the hands of a clock at 3:00?",
+                options: ["(A) $45^\\circ$", "(B) $60^\\circ$", "(C) $75^\\circ$", "(D) $90^\\circ$", "(E) $105^\\circ$"], 
+                correct: 'D', 
+                hint: "At 3:00, the minute hand is at 0 degrees and the hour hand is exactly at the 3 mark. The angle between consecutive numbers is $360^\\circ/12 = 30^\\circ$. The angle between 12 and 3 is $3 \\times 30^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 30(3) + 0.5(0) = 90^\\circ$. $M_{\\text{angle}} = 6(0) = 0^\\circ$. $\\theta = |90 - 0| = 90^\\circ$. **Answer: (D) $90^\\circ$**"
+            },
+            // Problem 2: Half past
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the acute angle formed by the hands of a clock at 6:00?",
+                options: ["(A) $90^\\circ$", "(B) $120^\\circ$", "(C) $150^\\circ$", "(D) $180^\\circ$", "(E) $210^\\circ$"], 
+                correct: 'D', 
+                hint: "At 6:00, the hands form a straight line, which is $180^\\circ$. This angle is neither strictly acute (less than $90^\\circ$) nor obtuse (between $90^\\circ$ and $180^\\circ$), but it is the angle formed by the hands.", 
+                solution: "$H_{\\text{angle}} = 30(6) + 0.5(0) = 180^\\circ$. $M_{\\text{angle}} = 6(0) = 0^\\circ$. $\\theta = |180 - 0| = 180^\\circ$. **Answer: (D) $180^\\circ$**"
+            },
+            // Problem 3: 9:30
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Find the acute angle formed by the minute and hour hands at 9:30.",
+                options: ["(A) $95^\\circ$", "(B) $100^\\circ$", "(C) $105^\\circ$", "(D) $110^\\circ$", "(E) $115^\\circ$"], 
+                correct: 'C', 
+                hint: "Calculate the angle of the hour hand: $30(9) + 0.5(30)$. Calculate the angle of the minute hand: $6(30)$. The resulting angle $\\theta$ is the acute angle since it is less than $180^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 270^\\circ + 15^\\circ = 285^\\circ$. $M_{\\text{angle}} = 180^\\circ$. $\\theta = |285^\\circ - 180^\\circ| = 105^\\circ$. **Answer: (C) $105^\\circ$**"
+            },
+            // Problem 4: 2:30
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the angle between the hands of a clock at 2:30?",
+                options: ["(A) $90^\\circ$", "(B) $95^\\circ$", "(C) $105^\\circ$", "(D) $110^\\circ$", "(E) $120^\\circ$"], 
+                correct: 'C', 
+                hint: "Use the formulas: $H_{\\text{angle}} = 30(2) + 0.5(30)$ and $M_{\\text{angle}} = 6(30)$. The minute hand is at the 6, and the hour hand is halfway between the 2 and 3.", 
+                solution: "$H_{\\text{angle}} = 60^\\circ + 15^\\circ = 75^\\circ$. $M_{\\text{angle}} = 180^\\circ$. $\\theta = |75^\\circ - 180^\\circ| = 105^\\circ$. **Answer: (C) $105^\\circ$**"
+            },
+            // Problem 5: 1:10
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Determine the acute angle formed by the hands of a clock at 1:10.",
+                options: ["(A) $20^\\circ$", "(B) $25^\\circ$", "(C) $30^\\circ$", "(D) $35^\\circ$", "(E) $40^\\circ$"], 
+                correct: 'B', 
+                hint: "The minute hand is at the 2 mark ($6 \\times 10 = 60^\\circ$). The hour hand is 10 minutes past the 1 mark ($30 \\times 1 + 0.5 \\times 10 = 35^\\circ$). Find the absolute difference, which is the acute angle.", 
+                solution: "$H_{\\text{angle}} = 30(1) + 0.5(10) = 35^\\circ$. $M_{\\text{angle}} = 6(10) = 60^\\circ$. $\\theta = |35^\\circ - 60^\\circ| = 25^\\circ$. **Answer: (B) $25^\\circ$**"
+            },
+            // Problem 6: 7:45
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the acute angle formed by the clock hands at 7:45?",
+                options: ["(A) $37.5^\\circ$", "(B) $40^\\circ$", "(C) $42.5^\\circ$", "(D) $45^\\circ$", "(E) $47.5^\\circ$"], 
+                correct: 'A', 
+                hint: "The minute hand is at the 9 mark ($6 \\times 45 = 270^\\circ$). The hour hand is 45 minutes past the 7 mark ($30 \\times 7 + 0.5 \\times 45$). Calculate the difference, which should be acute.", 
+                solution: "$H_{\\text{angle}} = 210^\\circ + 22.5^\\circ = 232.5^\\circ$. $M_{\\text{angle}} = 270^\\circ$. $\\theta = |232.5^\\circ - 270^\\circ| = 37.5^\\circ$. **Answer: (A) $37.5^\\circ$**"
+            },
+            // Problem 7: 10:00 (Acute angle needed)
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Find the measure of the acute angle between the clock hands at 10:00.",
+                options: ["(A) $30^\\circ$", "(B) $60^\\circ$", "(C) $90^\\circ$", "(D) $120^\\circ$", "(E) $150^\\circ$"], 
+                correct: 'B', 
+                hint: "At 10:00, the minute hand is at 12 ($0^\\circ$). The hour hand is at 10 ($300^\\circ$). The raw difference is $300^\\circ$. The acute angle is the smaller of the two angles formed: $360^\\circ - 300^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 30(10) + 0.5(0) = 300^\\circ$. $M_{\\text{angle}} = 0^\\circ$. $\\theta = |300^\\circ - 0^\\circ| = 300^\\circ$. Acute angle $= 360^\\circ - 300^\\circ = 60^\\circ$. **Answer: (B) $60^\\circ$**"
+            },
+            // Problem 8: 11:25
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the acute angle formed by the hands of a clock at 11:25?",
+                options: ["(A) $120^\\circ$", "(B) $150^\\circ$", "(C) $167.5^\\circ$", "(D) $170^\\circ$", "(E) $180^\\circ$"], 
+                correct: 'C', 
+                hint: "The hour hand is at $30(11) + 0.5(25) = 342.5^\\circ$. The minute hand is at $6(25) = 150^\\circ$. The raw angle is $|342.5^\\circ - 150^\\circ| = 192.5^\\circ$. The acute angle is $360^\\circ - 192.5^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 330^\\circ + 12.5^\\circ = 342.5^\\circ$. $M_{\\text{angle}} = 150^\\circ$. $\\theta = |342.5^\\circ - 150^\\circ| = 192.5^\\circ$. Acute angle $= 360^\\circ - 192.5^\\circ = 167.5^\\circ$. **Answer: (C) $167.5^\\circ$**"
+            },
+            // Problem 9: 12:40 (12 o'clock)
+            { 
+                qType: "Clock Angle Calculation (12 O'Clock Hour)",
+                qPassage: "What is the acute angle formed by the hands of a clock at 12:40?",
+                options: ["(A) $100^\\circ$", "(B) $110^\\circ$", "(C) $120^\\circ$", "(D) $140^\\circ$", "(E) $160^\\circ$"], 
+                correct: 'D', 
+                hint: "For 12:XX, treat $H=0$ in the hour hand formula. $H_{\\text{angle}} = 0.5(40) = 20^\\circ$. $M_{\\text{angle}} = 6(40) = 240^\\circ$. The raw difference is $|20^\\circ - 240^\\circ| = 220^\\circ$. The acute angle is $360^\\circ - 220^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 0^\\circ + 0.5(40) = 20^\\circ$. $M_{\\text{angle}} = 6(40) = 240^\\circ$. $\\theta = |20^\\circ - 240^\\circ| = 220^\\circ$. Acute angle $= 360^\\circ - 220^\\circ = 140^\\circ$. **Answer: (D) $140^\\circ$**"
+            },
+            // Problem 10: 8:15
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Find the measure of the acute angle between the hands of a clock at 8:15.",
+                options: ["(A) $145^\\circ$", "(B) $150^\\circ$", "(C) $152.5^\\circ$", "(D) $155^\\circ$", "(E) $157.5^\\circ$"], 
+                correct: 'E', 
+                hint: "Calculate $H_{\\text{angle}} = 30(8) + 0.5(15)$ and $M_{\\text{angle}} = 6(15)$. The final angle is the absolute difference. Since the difference is less than $180^\\circ$, it is the acute angle.", 
+                solution: "$H_{\\text{angle}} = 240^\\circ + 7.5^\\circ = 247.5^\\circ$. $M_{\\text{angle}} = 90^\\circ$. $\\theta = |247.5^\\circ - 90^\\circ| = 157.5^\\circ$. **Answer: (E) $157.5^\\circ$**"
+            },
+            // Problem 11: 4:05
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the acute angle formed by the hands of a clock at 4:05?",
+                options: ["(A) $85^\\circ$", "(B) $90^\\circ$", "(C) $92.5^\\circ$", "(D) $95^\\circ$", "(E) $97.5^\\circ$"], 
+                correct: 'C', 
+                hint: "At 4:05, the minute hand is at $6 \\times 5 = 30^\\circ$. The hour hand is at $30(4) + 0.5(5) = 120 + 2.5 = 122.5^\\circ$. Find the absolute difference.", 
+                solution: "$H_{\\text{angle}} = 122.5^\\circ$. $M_{\\text{angle}} = 30^\\circ$. $\\theta = |122.5^\\circ - 30^\\circ| = 92.5^\\circ$. **Answer: (C) $92.5^\\circ$**"
+            },
+            // Problem 12: 5:50
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Find the acute angle between the clock hands at 5:50.",
+                options: ["(A) $100^\\circ$", "(B) $115^\\circ$", "(C) $125^\\circ$", "(D) $135^\\circ$", "(E) $150^\\circ$"], 
+                correct: 'C', 
+                hint: "The minute hand is at the 10 mark ($6 \\times 50 = 300^\\circ$). The hour hand is almost at the 6 mark ($30 \\times 5 + 0.5 \\times 50 = 175^\\circ$). Calculate the absolute difference, which is less than $180^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 150^\\circ + 25^\\circ = 175^\\circ$. $M_{\\text{angle}} = 300^\\circ$. $\\theta = |175^\\circ - 300^\\circ| = 125^\\circ$. **Answer: (C) $125^\\circ$**"
+            },
+            // Problem 13: 1:55
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the acute angle formed by the hands of a clock at 1:55?",
+                options: ["(A) $82.5^\\circ$", "(B) $87.5^\\circ$", "(C) $90^\\circ$", "(D) $92.5^\\circ$", "(E) $95^\\circ$"], 
+                correct: 'B', 
+                hint: "The minute hand is at the 11 mark ($6 \\times 55 = 330^\\circ$). The hour hand is very close to the 2 mark ($30 \\times 1 + 0.5 \\times 55 = 57.5^\\circ$). The raw difference is $272.5^\\circ$. The acute angle is $360^\\circ - 272.5^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 30^\\circ + 27.5^\\circ = 57.5^\\circ$. $M_{\\text{angle}} = 330^\\circ$. $\\theta = |57.5^\\circ - 330^\\circ| = 272.5^\\circ$. Acute angle $= 360^\\circ - 272.5^\\circ = 87.5^\\circ$. **Answer: (B) $87.5^\\circ$**"
+            },
+            // Problem 14: 6:40
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Find the measure of the acute angle between the clock hands at 6:40.",
+                options: ["(A) $30^\\circ$", "(B) $35^\\circ$", "(C) $38^\\circ$", "(D) $40^\\circ$", "(E) $45^\\circ$"], 
+                correct: 'D', 
+                hint: "The minute hand is at the 8 mark ($6 \\times 40 = 240^\\circ$). The hour hand is 40 minutes past the 6 mark ($30 \\times 6 + 0.5 \\times 40 = 200^\\circ$). The minute hand is ahead of the hour hand. Find the absolute difference.", 
+                solution: "$H_{\\text{angle}} = 180^\\circ + 20^\\circ = 200^\\circ$. $M_{\\text{angle}} = 240^\\circ$. $\\theta = |200^\\circ - 240^\\circ| = 40^\\circ$. **Answer: (D) $40^\\circ$**"
+            },
+            // Problem 15: 3:48
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the angle formed by the hands of a clock at 3:48?",
+                options: ["(A) $168^\\circ$", "(B) $170^\\circ$", "(C) $172^\\circ$", "(D) $173^\\circ$", "(E) $174^\\circ$"], 
+                correct: 'E', 
+                hint: "Calculate $H_{\\text{angle}} = 30(3) + 0.5(48) = 114^\\circ$ and $M_{\\text{angle}} = 6(48) = 288^\\circ$. The raw difference $\\theta$ is the angle formed by the hands since it's less than $180^\circ$. No, $|114 - 288| = 174^\circ$, which is the acute angle.", 
+                solution: "$H_{\\text{angle}} = 90^\\circ + 24^\\circ = 114^\\circ$. $M_{\\text{angle}} = 288^\\circ$. $\\theta = |114^\\circ - 288^\\circ| = 174^\\circ$. **Answer: (E) $174^\\circ$**"
+            },
+            // Problem 16: 12:05
+            { 
+                qType: "Clock Angle Calculation (12 O'Clock Hour)",
+                qPassage: "Find the measure of the acute angle between the clock hands at 12:05.",
+                options: ["(A) $2.5^\\circ$", "(B) $25^\\circ$", "(C) $27.5^\\circ$", "(D) $30^\\circ$", "(E) $32.5^\\circ$"], 
+                correct: 'C', 
+                hint: "Remember to treat $H=0$ for 12 o'clock in the $30H$ part of the formula. $H_{\\text{angle}} = 0.5(5) = 2.5^\\circ$. $M_{\\text{angle}} = 6(5) = 30^\\circ$. Find the difference.", 
+                solution: "$H_{\\text{angle}} = 0.5(5) = 2.5^\\circ$. $M_{\\text{angle}} = 6(5) = 30^\\circ$. $\\theta = |2.5^\\circ - 30^\\circ| = 27.5^\\circ$. **Answer: (C) $27.5^\\circ$**"
+            },
+            // Problem 17: 2:15
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the acute angle formed by the clock hands at 2:15?",
+                options: ["(A) $18.5^\\circ$", "(B) $22.5^\\circ$", "(C) $25^\\circ$", "(D) $27.5^\\circ$", "(E) $30^\\circ$"], 
+                correct: 'B', 
+                hint: "The minute hand is at the 3 mark ($6 \\times 15 = 90^\\circ$). The hour hand is $30(2) + 0.5(15) = 67.5^\\circ$. The minute hand is ahead of the hour hand. Find the difference.", 
+                solution: "$H_{\\text{angle}} = 60^\\circ + 7.5^\\circ = 67.5^\\circ$. $M_{\\text{angle}} = 90^\\circ$. $\\theta = |67.5^\\circ - 90^\\circ| = 22.5^\\circ$. **Answer: (B) $22.5^\\circ$**"
+            },
+            // Problem 18: 7:25 (Modified for better options)
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Find the measure of the acute angle formed by the hands of a clock at 7:25.",
+                options: ["(A) $70^\\circ$", "(B) $72.5^\\circ$", "(C) $75^\\circ$", "(D) $80^\\circ$", "(E) $82.5^\\circ$"], 
+                correct: 'B', 
+                hint: "The minute hand is at $6 \\times 25 = 150^\\circ$. The hour hand is at $30 \\times 7 + 0.5 \\times 25 = 222.5^\\circ$. Find the absolute difference, which is the acute angle.", 
+                solution: "$H_{\\text{angle}} = 210^\\circ + 12.5^\\circ = 222.5^\\circ$. $M_{\\text{angle}} = 150^\\circ$. $\\theta = |222.5^\\circ - 150^\\circ| = 72.5^\\circ$. **Answer: (B) $72.5^\\circ$**"
+            },
+            // Problem 19: 8:36
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "What is the measure of the acute angle formed by the hands of a clock at 8:36?",
+                options: ["(A) $38^\\circ$", "(B) $39^\\circ$", "(C) $40.5^\\circ$", "(D) $42^\\circ$", "(E) $45^\\circ$"], 
+                correct: 'D', 
+                hint: "Calculate $H_{\\text{angle}} = 30(8) + 0.5(36) = 258^\\circ$ and $M_{\\text{angle}} = 6(36) = 216^\\circ$. Find the absolute difference.", 
+                solution: "$H_{\\text{angle}} = 240^\\circ + 18^\\circ = 258^\\circ$. $M_{\\text{angle}} = 216^\\circ$. $\\theta = |258^\\circ - 216^\\circ| = 42^\\circ$. **Answer: (D) $42^\\circ$**"
+            },
+            // Problem 20: 11:18
+            { 
+                qType: "Clock Angle Calculation",
+                qPassage: "Find the acute angle between the clock hands at 11:18.",
+                options: ["(A) $120^\\circ$", "(B) $129^\\circ$", "(C) $132^\\circ$", "(D) $135^\\circ$", "(E) $144^\\circ$"], 
+                correct: 'B', 
+                hint: "Calculate $H_{\\text{angle}} = 30(11) + 0.5(18) = 339^\\circ$ and $M_{\\text{angle}} = 6(18) = 108^\\circ$. The raw difference is $231^\circ$. The acute angle is $360^\\circ - 231^\\circ$.", 
+                solution: "$H_{\\text{angle}} = 330^\\circ + 9^\\circ = 339^\\circ$. $M_{\\text{angle}} = 108^\\circ$. $\\theta = |339^\\circ - 108^\\circ| = 231^\\circ$. Acute angle $= 360^\\circ - 231^\\circ = 129^\\circ$. **Answer: (B) $129^\\circ$**"
+            }
+        ];
+
+        // Call renderHomePage to load the new content on initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+        });
+
+    </script>
+</body>
+</html>
